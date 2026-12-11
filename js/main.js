@@ -376,6 +376,20 @@
     preselectBanner.hidden = false;
   }
 
+  // 8b. In-page "Enquire Now" buttons preselect the clicked product and scroll smoothly to #enquiry-form
+  document.querySelectorAll("[data-enquire-product]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const slug = (btn.getAttribute("data-enquire-product") || "").toLowerCase();
+      if (enquiryProductSelect && PRODUCT_LABELS[slug]) {
+        enquiryProductSelect.value = slug;
+        if (preselectBanner) {
+          preselectBanner.textContent = `Selected Product: ${PRODUCT_LABELS[slug]} (you can adjust your selection below at any time).`;
+          preselectBanner.hidden = false;
+        }
+      }
+    });
+  });
+
   if (enquiryForm) {
     let isSubmitting = false;
     let lastSubmittedFingerprint = "";
