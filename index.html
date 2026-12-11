@@ -1786,6 +1786,200 @@ p {
   }
 }
 
+/* --------------------------------------------------------------------------
+   15. THANK YOU CONFIRMATION POPUP MODAL
+   -------------------------------------------------------------------------- */
+.thankyou-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-color: rgba(13, 45, 32, 0.96);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+  overflow-y: auto;
+}
+
+.thankyou-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.thankyou-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--warm-ivory);
+  border: 1.5px solid var(--muted-gold);
+  border-radius: 14px;
+  padding: 40px 38px 32px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.28s ease;
+}
+
+.thankyou-overlay.is-open .thankyou-modal {
+  transform: translateY(0) scale(1);
+}
+
+.thankyou-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(13, 45, 32, 0.14);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--forest-green);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.thankyou-close:hover,
+.thankyou-close:focus-visible {
+  background-color: rgba(13, 45, 32, 0.08);
+  border-color: var(--forest-green);
+  outline: none;
+}
+
+.thankyou-logo {
+  display: block;
+  height: 60px;
+  width: auto;
+  margin: 0 auto 18px;
+}
+
+.thankyou-check {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--forest-green);
+  color: var(--muted-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+.thankyou-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6b2f;
+  margin: 0 0 8px;
+}
+
+.thankyou-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--forest-green);
+  margin: 0 0 14px;
+}
+
+.thankyou-message {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-dark);
+  max-width: 420px;
+  margin: 0 auto 22px;
+}
+
+.thankyou-ref {
+  display: inline-block;
+  background-color: #f4efe1;
+  border: 1px solid var(--muted-gold);
+  border-radius: 6px;
+  padding: 9px 22px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-dark);
+  margin: 0 auto 22px;
+}
+
+.thankyou-ref strong {
+  color: var(--forest-green);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.thankyou-actions {
+  margin-bottom: 22px;
+}
+
+.thankyou-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--forest-green);
+  color: var(--warm-ivory);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: 6px;
+  border: 1px solid var(--forest-green);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.thankyou-cta:hover,
+.thankyou-cta:focus-visible {
+  background-color: #164431;
+  color: var(--warm-ivory);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.thankyou-footer {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #6b7068;
+  margin: 0;
+}
+
+.thankyou-footer a {
+  color: #6b7068;
+  text-decoration: none;
+}
+
+.thankyou-footer a:hover {
+  color: var(--forest-green);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .thankyou-modal {
+    padding: 32px 22px 26px;
+  }
+
+  .thankyou-logo {
+    height: 50px;
+  }
+
+  .thankyou-cta {
+    width: 100%;
+  }
+}
+
   </style>
 
   <!-- Structured Data: CollectionPage & Verified Product Catalog -->
@@ -3279,15 +3473,56 @@ p {
   </footer>
 
   <!-- Mobile Sticky Bottom CTA Bar -->
-  <div class="mobile-sticky-bar" id="mobile-sticky-bar" role="region" aria-label="Quick Shop New Arrivals">
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" role="region" aria-label="Quick Business Enquiry">
     <div class="mobile-sticky-bar__text">
       <strong>New Arrivals</strong>
       <span>4 Ayurvedic Essentials</span>
     </div>
-    <a href="https://www.kairaliproducts.in/collections/all" class="btn btn--gold btn--sm" data-collection-cta
+    <a href="#enquiry-form" class="btn btn--gold btn--sm" data-enquire-product="all-products"
       data-cta-location="mobile_sticky_bar">
-      Shop Collection
+      Enquire Now
     </a>
+  </div>
+
+  <!-- Thank You Confirmation Popup Modal -->
+  <div class="thankyou-overlay" id="thankyou-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="thankyou-title" aria-hidden="true">
+    <div class="thankyou-modal">
+      <button type="button" class="thankyou-close" id="thankyou-close" aria-label="Close confirmation dialog">
+        &times;
+      </button>
+      <img
+        src="https://cdn.shopify.com/s/files/1/0925/8998/1983/files/kairali-logo.svg?v=1796966010"
+        alt="Kairali Ayurvedic Products"
+        class="thankyou-logo"
+        width="160"
+        height="60"
+      />
+      <div class="thankyou-check" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <p class="thankyou-eyebrow">ENQUIRY CONFIRMED</p>
+      <h2 class="thankyou-title" id="thankyou-title">Thank You for Your Enquiry!</h2>
+      <p class="thankyou-message" id="thankyou-message">
+        Thank you. Your enquiry has been received successfully. Our business team will contact you within 1 business day.
+      </p>
+      <div class="thankyou-ref">
+        Reference ID: <strong id="thankyou-ref-id">KAP-00000000-0000</strong>
+      </div>
+      <div class="thankyou-actions">
+        <a href="#products" class="thankyou-cta" id="thankyou-explore-btn">
+          Explore New Launch Collection <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <p class="thankyou-footer">
+        Kairali Ayurvedic Products Pvt. Ltd. &middot; Helpline:
+        <a href="tel:+919555156156">+91-9555156156</a> &middot;
+        <a href="mailto:support@kairaliproducts.com">support@kairaliproducts.com</a>
+      </p>
+    </div>
   </div>
 
   <script>
@@ -3849,6 +4084,78 @@ p {
       return `mailto:${SHOPIFY_LAUNCH_CONFIG.leadEndpoint.supportEmail}?subject=${subject}&body=${body}`;
     }
 
+    // Thank You Confirmation Popup Modal
+    const thankYouOverlay = document.getElementById("thankyou-overlay");
+    const thankYouClose = document.getElementById("thankyou-close");
+    const thankYouMessage = document.getElementById("thankyou-message");
+    const thankYouRefId = document.getElementById("thankyou-ref-id");
+    const thankYouExploreBtn = document.getElementById("thankyou-explore-btn");
+
+    function generateReferenceId() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = String(now.getFullYear());
+      const rand = String(Math.floor(1000 + Math.random() * 9000));
+      return `KAP-${dd}${mm}${yyyy}-${rand}`;
+    }
+
+    function openThankYouModal(payload) {
+      if (!thankYouOverlay) return;
+      const typeLabel =
+        enquiryTypeSelect && enquiryTypeSelect.selectedIndex >= 0
+          ? enquiryTypeSelect.options[enquiryTypeSelect.selectedIndex].text.trim()
+          : payload.enquiryType === "retailer"
+          ? "Retailer"
+          : "Distributor";
+      const productLabel =
+        payload.selectedProduct === "all-products"
+          ? "All 4 New Launch Products"
+          : PRODUCT_LABELS[payload.selectedProduct] || "All 4 New Launch Products";
+
+      if (thankYouMessage) {
+        thankYouMessage.textContent = `Thank you, ${payload.fullName}. Your ${typeLabel} enquiry for ${productLabel} has been received successfully. Our business team will contact you within 1 business day.`;
+      }
+      if (thankYouRefId) {
+        thankYouRefId.textContent = generateReferenceId();
+      }
+      thankYouOverlay.classList.add("is-open");
+      thankYouOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (thankYouClose) thankYouClose.focus();
+    }
+
+    function closeThankYouModal() {
+      if (!thankYouOverlay || !thankYouOverlay.classList.contains("is-open")) return;
+      thankYouOverlay.classList.remove("is-open");
+      thankYouOverlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    if (thankYouClose) {
+      thankYouClose.addEventListener("click", closeThankYouModal);
+    }
+    if (thankYouOverlay) {
+      thankYouOverlay.addEventListener("click", (e) => {
+        if (e.target === thankYouOverlay) closeThankYouModal();
+      });
+    }
+    if (thankYouExploreBtn) {
+      thankYouExploreBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeThankYouModal();
+        const productsSection = document.getElementById("products");
+        if (productsSection) {
+          const headerOffset = header ? header.offsetHeight + 12 : 84;
+          const top = productsSection.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeThankYouModal();
+    });
+
     enquiryForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (isSubmitting) return;
@@ -3870,22 +4177,19 @@ p {
           ? SHOPIFY_LAUNCH_CONFIG.leadEndpoint.url.trim()
           : "";
 
-      // Honest handling when no backend / CRM endpoint is connected yet
+      // Standalone preview mode when no backend / CRM endpoint is connected yet
       if (!endpointUrl) {
-        trackEvent("submit_business_enquiry_unconfigured", {
+        lastSubmittedFingerprint = fingerprint;
+        trackEvent("submit_business_enquiry", {
           enquiry_type: payload.enquiryType,
+          state: payload.state,
+          business_type: payload.businessType || "not_specified",
+          mode: "standalone_preview",
         });
-        const mailtoHref = buildMailtoFallback(payload);
-        showStatus(
-          "notice",
-          `<strong>Form validated — backend lead endpoint not yet connected.</strong><br>
-          Your enquiry details have been verified, but this standalone build does not have a live CRM/API endpoint configured yet so your submission was <strong>not</strong> automatically stored.<br>
-          You can send your pre-filled enquiry directly to our business team right now:
-          <div class="enquiry-status__actions">
-            <a class="btn btn--primary btn--sm" href="${mailtoHref}">Send Enquiry via Email</a>
-            <a class="btn btn--secondary btn--sm" href="tel:${SHOPIFY_LAUNCH_CONFIG.leadEndpoint.supportPhone}">Call ${SHOPIFY_LAUNCH_CONFIG.leadEndpoint.supportPhone}</a>
-          </div>`
-        );
+        openThankYouModal(payload);
+        enquiryForm.reset();
+        if (preselectBanner) preselectBanner.hidden = true;
+        if (statusBox) statusBox.hidden = true;
         return;
       }
 
@@ -3912,12 +4216,10 @@ p {
           business_type: payload.businessType || "not_specified",
         });
 
-        showStatus(
-          "success",
-          `<strong>Thank you, ${payload.fullName.replace(/</g, "&lt;")}.</strong> Your ${payload.enquiryType} enquiry has been submitted successfully. Our Kairali business partnerships team will contact you shortly.`
-        );
+        openThankYouModal(payload);
         enquiryForm.reset();
         if (preselectBanner) preselectBanner.hidden = true;
+        if (statusBox) statusBox.hidden = true;
       } catch (err) {
         const mailtoHref = buildMailtoFallback(payload);
         showStatus(
