@@ -32,7 +32,7 @@
   /* Spacing & Layout */
   --container-max: 1240px;
   --container-narrow: 860px;
-  --header-height: 68px;
+  --header-height: 76px;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
@@ -340,7 +340,7 @@ p {
 }
 
 .site-logo img {
-  height: 38px;
+  height: 52px;
   width: auto;
 }
 
@@ -1456,7 +1456,7 @@ p {
 }
 
 .footer-brand__logo {
-  height: 48px;
+  height: 68px;
   width: auto;
 }
 
@@ -1648,11 +1648,11 @@ p {
 
 @media (min-width: 768px) {
   :root {
-    --header-height: 76px;
+    --header-height: 88px;
   }
 
   .site-logo img {
-    height: 44px;
+    height: 64px;
   }
 
   .hero {
